@@ -1,0 +1,42 @@
+# все параметры
+
+# локация
+station:
+  lat: 48.7080
+  lon: 44.5133
+  timezone: "Europe/Volgograd"
+
+# временной промежуток для подтягивания данных о погоде
+data:
+  history_start: "2026-01-01"
+  history_end: "2026-12-01"
+  window_hours: 24
+  horizon_hours: 6
+
+# признаки, которые уходят в модель
+# температура воздуха, относительная влажность, скорость ветра, порывы ветра, дождь, снег
+features:
+  weather_cols:
+    - temperature_2m
+    - relative_humidity_2m
+    - wind_speed_10m
+    - wind_gusts_10m
+    - precipitation
+    - snowfall
+  target: ice_risk
+
+# архитектура нейросети
+model:
+  type: gru
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+
+# обучение нейросети
+training:
+  epochs: 50
+  batch_size: 64
+  lr: 0.001
+  val_split: 0.2
+  seed: 42
+  early_stopping_patience: 5
